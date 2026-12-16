@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>root@nhial-gach:~# | Nhial Gach Tut — Ethical Hacker, Data Engineer & Full-Stack Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #05080a;
+      --bg-panel: #0a0f12;
+      --bg-card: #0d1419;
+      --bg-card-hover: #111b22;
+      --text-primary: #e2f1f8;
+      --text-secondary: #8399a8;
+      --text-dim: #465b69;
+      --matrix-green: #00ff41;
+      --cyber-cyan: #00f3ff;
+      --alert-crimson: #ff2a5f;
+      --amber-warn: #ffb800;
+      --border-grid: #16242d;
+      --border-glow: rgba(0, 255, 65, 0.35);
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      position: relative;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.28) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.025),
+        rgba(0, 255, 0, 0.015),
+        rgba(0, 0, 255, 0.025)
+      );
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* Matrix & Cyber-Node Background Canvas */
+    #matrixCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* Fixed Left Command-Line Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: rgba(7, 11, 14, 0.96);
+      backdrop-filter: blur(8px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 200;
+      border-right: 1px solid var(--border-grid);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-box {
+      padding: 20px 14px;
+      border-bottom: 1px solid var(--border-grid);
+      text-decoration: none;
+      display: block;
+      background: linear-gradient(180deg, rgba(0, 255, 65, 0.06) 0%, transparent 100%);
+    }
+
+    .ascii-emblem {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--matrix-green);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .brand-name {
+      display: block;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-role {
+      display: block;
+      color: var(--cyber-cyan);
+      font-size: 10.5px;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .sys-status-mini {
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--matrix-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--matrix-green);
+      box-shadow: 0 0 8px var(--matrix-green);
+      animation: pulseGlow 1.6s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .nav-links {
+      list-style: none;
+      width: 100%;
+      padding: 8px 0;
+    }
+
+    .nav-links li {
+      border-bottom: 1px solid rgba(22, 36, 45, 0.6);
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 11px 16px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      border-left: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--matrix-green);
+      background-color: rgba(0, 255, 65, 0.06);
+      border-left-color: var(--matrix-green);
+      padding-left: 20px;
+    }
+
+    .sidebar-bottom {
+      padding: 14px;
+      border-top: 1px solid var(--border-grid);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-export-side {
+      width: 100%;
+      padding: 10px 10px;
+      background-color: rgba(255, 42, 95, 0.12);
+      border: 1px solid var(--alert-crimson);
+      color: var(--alert-crimson);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-export-side:hover {
+      background-color: var(--alert-crimson);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 42, 95, 0.5);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      padding: 2px 4px;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-links a:hover {
+      color: var(--cyber-cyan);
+      transform: translateY(-2px);
+    }
+
+    .social-links svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Mobile Header & Drawer Toggle */
+    .mobile-topbar {
+      display: none;
+    }
+
+    /* Main Content Wrapper */
+    .main-wrapper {
+      margin-left: 220px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+      padding: 24px 42px 80px 42px;
+      max-width: 1360px;
+    }
+
+    /* Terminal Tag Decorations */
+    .term-comment {
+      color: var(--text-dim);
+      font-size: 12px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0 40px 0;
+    }
+
+    .status-banner {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: rgba(0, 255, 65, 0.06);
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      padding: 7px 14px;
+      font-size: 11.5px;
+      color: var(--matrix-green);
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+
+    .hero-prompt {
+      color: var(--cyber-cyan);
+      font-size: clamp(14px, 1.8vw, 18px);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.8vw, 60px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .glitch-name {
+      color: var(--matrix-green);
+      text-shadow: 2px 0 var(--alert-crimson), -2px 0 var(--cyber-cyan);
+    }
+
+    .cursor-block {
+      display: inline-block;
+      width: 14px;
+      height: 0.9em;
+      background-color: var(--matrix-green);
+      vertical-align: middle;
+      margin-left: 6px;
+      animation: blinkCursor 1s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      color: var(--text-primary);
+      font-size: clamp(13px, 1.4vw, 15.5px);
+      line-height: 1.7;
+      max-width: 840px;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--cyber-cyan);
+      padding-left: 16px;
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.05) 0%, transparent 100%);
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    /* Interactive Terminal Shell Box */
+    .terminal-console {
+      background-color: rgba(8, 12, 16, 0.94);
+      border: 1px solid var(--border-grid);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 255, 65, 0.08);
+      max-width: 840px;
+      margin-bottom: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background-color: #0f171e;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-grid);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .term-dots span:nth-child(1) { background-color: var(--alert-crimson); }
+    .term-dots span:nth-child(2) { background-color: var(--amber-warn); }
+    .term-dots span:nth-child(3) { background-color: var(--matrix-green); }
+
+    .terminal-body {
+      padding: 14px 16px;
+      max-height: 210px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #c9d9e3;
+    }
+
+    .terminal-output-line {
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .terminal-output-line .ok { color: var(--matrix-green); font-weight: 700; }
+    .terminal-output-line .cyan { color: var(--cyber-cyan); }
+    .terminal-output-line .crimson { color: var(--alert-crimson); }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: #070b0e;
+      border-top: 1px solid var(--border-grid);
+    }
+
+    .terminal-input-row label {
+      color: var(--matrix-green);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .terminal-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px 12px 16px;
+      background-color: #070b0e;
+    }
+
+    .cmd-chip {
+      background-color: #101920;
+      border: 1px solid #1f3340;
+      color: var(--cyber-cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.15s ease;
+    }
+
+    .cmd-chip:hover {
+      border-color: var(--matrix-green);
+      color: var(--matrix-green);
+      background-color: rgba(0, 255, 65, 0.08);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-cyber {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--matrix-green);
+      background-color: rgba(0, 255, 65, 0.1);
+      color: var(--matrix-green);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cyber:hover {
+      background-color: var(--matrix-green);
+      color: #05080a;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.45);
+    }
+
+    .btn-cyber-crimson {
+      border-color: var(--alert-crimson);
+      background-color: rgba(255, 42, 95, 0.12);
+      color: var(--alert-crimson);
+    }
+
+    .btn-cyber-crimson:hover {
+      background-color: var(--alert-crimson);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 42, 95, 0.45);
+    }
+
+    /* Content Sections */
+    section.cyber-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border-grid);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-index {
+      font-size: 12px;
+      color: var(--alert-crimson);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.4vw, 38px);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title span {
+      color: var(--cyber-cyan);
+    }
+
+    /* Links & Nodes Grid */
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .node-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-left: 3px solid var(--cyber-cyan);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .node-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--matrix-green);
+      border-left-color: var(--matrix-green);
+      transform: translateY(-2px);
+    }
+
+    .node-label {
+      font-size: 11px;
+      color: var(--matrix-green);
+      margin-bottom: 4px;
+      letter-spacing: 0.8px;
+    }
+
+    .node-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .node-url {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    /* Dossier & Experience */
+    .dossier-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 24px;
+      margin-bottom: 28px;
+      line-height: 1.75;
+      font-size: 13.5px;
+      color: #cfe0ea;
+    }
+
+    .dossier-box p + p {
+      margin-top: 12px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-tile {
+      background-color: #080d11;
+      border: 1px solid var(--border-grid);
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--matrix-green);
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .ops-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .op-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-left: 3px solid var(--alert-crimson);
+      padding: 20px 22px;
+    }
+
+    .op-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .op-header h3 {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .op-date {
+      font-size: 11.5px;
+      color: var(--matrix-green);
+      background-color: rgba(0, 255, 65, 0.08);
+      padding: 2px 8px;
+      border: 1px solid rgba(0, 255, 65, 0.25);
+    }
+
+    .op-org {
+      font-size: 12.5px;
+      color: var(--cyber-cyan);
+      margin-bottom: 10px;
+    }
+
+    .op-card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #bdd0dc;
+      line-height: 1.65;
+    }
+
+    .op-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Arsenal & Skills */
+    .arsenal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .arsenal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 20px;
+    }
+
+    .arsenal-card h3 {
+      font-size: 13.5px;
+      color: var(--matrix-green);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-grid);
+      letter-spacing: 0.6px;
+    }
+
+    .meter-item {
+      margin-bottom: 12px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #dcebf3;
+      margin-bottom: 5px;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 6px;
+      background-color: #070b0e;
+      border: 1px solid #182833;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyber-cyan), var(--matrix-green));
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .cyber-tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      background-color: #080d11;
+      border: 1px solid #1d303d;
+      color: var(--text-secondary);
+    }
+
+    .cyber-tag:hover {
+      border-color: var(--cyber-cyan);
+      color: var(--cyber-cyan);
+    }
+
+    /* Deployments / Projects */
+    .deployments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .deploy-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .deploy-card:hover {
+      border-color: var(--cyber-cyan);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .deploy-badge {
+      font-size: 10.5px;
+      color: var(--alert-crimson);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .deploy-card h3 {
+      font-size: 16.5px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .deploy-card p {
+      font-size: 12.8px;
+      color: #a9becb;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .deploy-link {
+      font-size: 12px;
+      color: var(--matrix-green);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .deploy-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Education & Credentials Vault */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .edu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-top: 2px solid var(--cyber-cyan);
+      padding: 18px 20px;
+    }
+
+    .edu-card h3 {
+      font-size: 15px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .edu-inst {
+      font-size: 12.5px;
+      color: var(--matrix-green);
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--matrix-green);
+      color: var(--matrix-green);
+      background-color: rgba(0, 255, 65, 0.08);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-left: 3px solid var(--matrix-green);
+      padding: 14px 16px;
+    }
+
+    .cert-item.hidden {
+      display: none;
+    }
+
+    .cert-verified {
+      font-size: 10px;
+      color: var(--matrix-green);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cert-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cert-details {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Comms / Contact */
+    .comms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+    }
+
+    .comms-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comms-row strong {
+      display: block;
+      font-size: 10.5px;
+      color: var(--alert-crimson);
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .comms-row a,
+    .comms-row span {
+      font-size: 13px;
+      color: #e2f1f8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .comms-row a:hover {
+      color: var(--matrix-green);
+    }
+
+    .comms-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comms-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .comms-form input,
+    .comms-form textarea {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 12px 14px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .comms-form input:focus,
+    .comms-form textarea:focus {
+      border-color: var(--matrix-green);
+    }
+
+    .comms-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Built-in Print-to-PDF CV Modal */
+    .cv-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 5, 7, 0.92);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 24px 16px 48px 16px;
+    }
+
+    .cv-modal-overlay.open {
+      display: block;
+    }
+
+    .cv-toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: #0d1419;
+      border: 1px solid var(--matrix-green);
+      padding: 12px 16px;
+    }
+
+    .cv-toolbar-title {
+      font-size: 12.5px;
+      color: var(--matrix-green);
+      font-weight: 700;
+    }
+
+    .cv-toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cv-paper {
+      max-width: 210mm;
+      margin: 0 auto;
+      background-color: #ffffff;
+      color: #111827;
+      font-family: var(--font-sans);
+      padding: 16mm 16mm;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      line-height: 1.45;
+      font-size: 10pt;
+    }
+
+    .cv-paper-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cv-paper-header h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .cv-paper-role {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .cv-paper-contact {
+      text-align: right;
+      font-size: 8.8pt;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .cv-paper h2 {
+      font-size: 11pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin: 14px 0 8px 0;
+    }
+
+    .cv-paper h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cv-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 7px;
+    }
+
+    .cv-entry-date {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cv-entry-sub {
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #0f766e;
+      margin-bottom: 3px;
+    }
+
+    .cv-paper ul {
+      padding-left: 16px;
+      margin: 3px 0 6px 0;
+      color: #1e293b;
+      font-size: 9.4pt;
+    }
+
+    .cv-paper li {
+      margin-bottom: 2px;
+    }
+
+    .cv-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Responsive Mobile Drawer */
+    @media (max-width: 960px) {
+      .mobile-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        background-color: rgba(7, 11, 14, 0.98);
+        border-bottom: 1px solid var(--border-grid);
+        padding: 0 16px;
+        z-index: 300;
+      }
+
+      .mobile-brand {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--matrix-green);
+      }
+
+      .drawer-toggle {
+        background: transparent;
+        border: 1px solid var(--matrix-green);
+        color: var(--matrix-green);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        top: 54px;
+        width: 240px;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+        margin-top: 54px;
+        padding: 18px 16px 64px 16px;
+      }
+
+      .comms-grid,
+      .comms-form-row,
+      .cv-paper-header,
+      .cv-two-col {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .cv-paper-contact {
+        text-align: left;
+      }
+    }
+
+    /* Clean Print-to-PDF Stylesheet */
+    @media print {
+      body::before,
+      #matrixCanvas,
+      .sidebar,
+      .mobile-topbar,
+      .main-wrapper,
+      .cv-toolbar {
+        display: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .cv-modal-overlay {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .cv-paper {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 10mm 12mm !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Matrix & Cyber-Node Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <span class="mobile-brand">root@nhial-gach:~#</span>
+    <button type="button" class="drawer-toggle" id="drawerToggle">[ MENU ]</button>
+  </header>
+
+  <!-- Fixed Left Command-Line Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <a href="#whoami" class="brand-box">
+        <span class="ascii-emblem">[ N // ROOT ]</span>
+        <span class="brand-name">Nhial Gach Tut</span>
+        <span class="brand-role">IT Expert &amp; Ethical Hacker / Data &amp; Web Dev</span>
+        <div class="sys-status-mini">
+          <span class="pulse-dot"></span>
+          <span>NODE: ONLINE // GAMBELLA</span>
+        </div>
+      </a>
+
+      <nav aria-label="Terminal Directory">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#whoami">01. // WHOAMI</a></li>
+          <li><a href="#links">02. // LINKS_&amp;_NODES</a></li>
+          <li><a href="#dossier">03. // DOSSIER_&amp;_OPS</a></li>
+          <li><a href="#arsenal">04. // ARSENAL_&amp;_SKILLS</a></li>
+          <li><a href="#deployments">05. // DEPLOYMENTS</a></li>
+          <li><a href="#credentials">06. // CREDENTIALS</a></li>
+          <li><a href="#comms">07. // COMMS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button type="button" class="btn-export-side" id="openCvSideBtn">&gt; EXPORT_CV.PDF</button>
+
+      <ul class="social-links" aria-label="External Profiles">
+        <li>
+          <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener" title="GitHub: tongolbolpot">
+            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/search/results/all/?keywords=Nhial%20Gach%20Tut" target="_blank" rel="noopener" title="LinkedIn: Nhial Gach Tut">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@amhariconlineclass" target="_blank" rel="noopener" title="YouTube: @amhariconlineclass">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/" target="_blank" rel="noopener" title="NAATH TECH ACADEMY Portal">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/251903359976" target="_blank" rel="noopener" title="WhatsApp: +251 903 359 976">
+            <svg viewBox="0 0 24 24"><path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:yohanisnhial@gmail.com" title="Email: yohanisnhial@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Terminal Content -->
+  <main class="main-wrapper">
+
+    <!-- 01. HERO / WHOAMI -->
+    <section id="whoami" class="hero">
+      <div class="status-banner">
+        <span class="pulse-dot"></span>
+        <span>SYSTEM ONLINE // LOCATION: GAMBELLA, ETHIOPIA [8.2500&deg; N, 34.5833&deg; E]</span>
+      </div>
+
+      <span class="hero-prompt">root@nhial:~$ ./init_profile.sh --verify-all</span>
+      <h1 class="hero-title">
+        Hi, I'm <span class="glitch-name">Nhial Gach Tut</span><span class="cursor-block"></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        IT Expert | Ethical Hacker (Cisco) | Microsoft Certified Fabric Data Engineer | PMP&reg; | Full-Stack Web Developer &amp; Founder of NAATH TECH ACADEMY
+      </p>
+
+      <!-- Interactive Terminal Shell -->
+      <div class="terminal-console" aria-label="Interactive Command Line">
+        <div class="terminal-header">
+          <div class="term-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span>bash — nhial@gambella:~ (interactive shell)</span>
+          <span>UTF-8</span>
+        </div>
+        <div class="terminal-body" id="terminalOutput">
+          <div class="terminal-output-line"><span class="ok">[OK]</span> Booting Nhial Gach Tut Cyber-Operations Dossier v2026.12...</div>
+          <div class="terminal-output-line"><span class="ok">[VERIFIED]</span> B.Sc. Information Technology (Wolaita Sodo University, CGPA 3.36)</div>
+          <div class="terminal-output-line"><span class="ok">[VERIFIED]</span> Microsoft Certified: Fabric Data Engineer Associate | PMP&reg; #4438834 | Cisco Ethical Hacker</div>
+          <div class="terminal-output-line">Type <span class="cyan">help</span>, <span class="cyan">whoami</span>, <span class="cyan">certs</span>, <span class="cyan">projects</span>, <span class="cyan">links</span>, <span class="cyan">cv</span>, or <span class="cyan">clear</span> below, or click a command chip:</div>
+        </div>
+        <form class="terminal-input-row" id="terminalForm">
+          <label for="terminalInput">nhial@gambella:~$</label>
+          <input type="text" id="terminalInput" placeholder="Enter command (e.g. help, certs, cv)..." autocomplete="off" />
+        </form>
+        <div class="quick-cmds">
+          <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="cmd-chip" data-cmd="certs">certs</button>
+          <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+          <button type="button" class="cmd-chip" data-cmd="links">links</button>
+          <button type="button" class="cmd-chip" data-cmd="cv">cv</button>
+          <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#comms" class="btn-cyber">[ INITIATE_COMMS ]</a>
+        <button type="button" class="btn-cyber btn-cyber-crimson" id="openCvHeroBtn">[ DOWNLOAD_CV.PDF ]</button>
+      </div>
+    </section>
+
+    <!-- 02. ALL MY LINKS & NODES -->
+    <section id="links" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x02 // NETWORK_ENDPOINTS</span>
+        <h2 class="section-title">All My <span>Links &amp; Nodes</span></h2>
+      </div>
+
+      <div class="nodes-grid">
+        <a href="https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/" target="_blank" rel="noopener" class="node-card">
+          <span class="node-label">[ NODE_01 // LIVE_PORTAL ]</span>
+          <span class="node-title">NAATH TECH ACADEMY &amp; Portfolio</span>
+          <span class="node-url">https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/</span>
+        </a>
+
+        <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener" class="node-card">
+          <span class="node-label">[ NODE_02 // SOURCE_CODE ]</span>
+          <span class="node-title">GitHub Repositories</span>
+          <span class="node-url">https://github.com/tongolbolpot</span>
+        </a>
+
+        <a href="https://www.youtube.com/@amhariconlineclass" target="_blank" rel="noopener" class="node-card">
+          <span class="node-label">[ NODE_03 // EDTECH_BROADCAST ]</span>
+          <span class="node-title">YouTube — Amharic Online Class (Amharic to Nuer)</span>
+          <span class="node-url">https://www.youtube.com/@amhariconlineclass</span>
+        </a>
+
+        <a href="https://www.linkedin.com/search/results/all/?keywords=Nhial%20Gach%20Tut" target="_blank" rel="noopener" class="node-card">
+          <span class="node-label">[ NODE_04 // PROFESSIONAL_GRAPH ]</span>
+          <span class="node-title">LinkedIn Profile</span>
+          <span class="node-url">linkedin.com // Nhial Gach Tut</span>
+        </a>
+
+        <a href="mailto:yohanisnhial@gmail.com" class="node-card">
+          <span class="node-label">[ NODE_05 // DIRECT_SMTP ]</span>
+          <span class="node-title">Email Communication</span>
+          <span class="node-url">yohanisnhial@gmail.com</span>
+        </a>
+
+        <a href="https://wa.me/251903359976" target="_blank" rel="noopener" class="node-card">
+          <span class="node-label">[ NODE_06 // ENCRYPTED_VOICE_&_CHAT ]</span>
+          <span class="node-title">Phone / WhatsApp Direct</span>
+          <span class="node-url">+251 903 359 976</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03. DOSSIER & OPERATIONAL EXPERIENCE -->
+    <section id="dossier" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x03 // DOSSIER_&amp;_OPERATIONS</span>
+        <h2 class="section-title">About &amp; <span>Operational Experience</span></h2>
+      </div>
+
+      <div class="dossier-box">
+        <p>
+          <strong>Nhial Gach Tut</strong> is a multilingual IT Expert, Ethical Hacker, Full-Stack Web Developer, Data Engineer, and Tech Educator based in <strong>Gambella, Ethiopia</strong> (fluent in <strong>English</strong>, <strong>Amharic</strong>, and <strong>Thok Naath / Nuer</strong>).
+        </p>
+        <p>
+          As the <strong>Founder &amp; Lead Instructor of NAATH TECH ACADEMY</strong>, he trains <strong>180+ youth learners</strong> online and in person across cybersecurity, artificial intelligence, Python programming, data analysis, and web engineering in partnership with <strong>IT TECH CENTRE</strong> (led by Gatluak Pur Bol). He is also the published author of the 142-page book <strong><em>"Nuer Is One Nation"</em></strong> on Amazon KDP and the creator of digital educational tools bridging Amharic, English, and Thok Naath.
+        </p>
+
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <span class="stat-val">180+</span>
+            <span class="stat-lbl">YOUTH_TRAINED_IN_TECH</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val">3.36</span>
+            <span class="stat-lbl">BSC_IT_CGPA_(EXIT_69%)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val">20+</span>
+            <span class="stat-lbl">VERIFIED_CREDENTIALS</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val">142p</span>
+            <span class="stat-lbl">AMAZON_KDP_AUTHOR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ops-timeline">
+        <div class="op-card">
+          <div class="op-header">
+            <h3>Founder &amp; Lead Instructor — NAATH TECH ACADEMY</h3>
+            <span class="op-date">2026 – PRESENT</span>
+          </div>
+          <div class="op-org">Gambella, Ethiopia &bull; In collaboration with IT TECH CENTRE (led by Gatluak Pur Bol)</div>
+          <ul>
+            <li>Leading online and in-person technical education for 180+ youth learners in cybersecurity, AI, Python, full-stack web development, and digital literacy.</li>
+            <li>Engineered and deployed the academy’s custom Learning Management System (LMS), automated examination module, verifiable student certificates, and AI tutoring portal.</li>
+          </ul>
+        </div>
+
+        <div class="op-card">
+          <div class="op-header">
+            <h3>Virtual Data Analysis &amp; Software Engineering Internships</h3>
+            <span class="op-date">2026</span>
+          </div>
+          <div class="op-org">AFRIMENT &bull; Auspify Technologies (AustPy) &bull; SaiKet Systems &bull; Oasis Infobyte &bull; CodeAlpha</div>
+          <ul>
+            <li>Completed the <strong>Career Enhancement Internship Program in Data Analysis</strong> at <strong>AFRIMENT</strong> (June 2026) and <strong>Data Analysis Using Python</strong> at <strong>Auspify Technologies (AustPy)</strong>.</li>
+            <li>Executed production data cleaning, exploratory data analysis, Python automation, and software development sprints across <strong>SaiKet Systems</strong>, <strong>Oasis Infobyte</strong>, and <strong>CodeAlpha</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="op-card">
+          <div class="op-header">
+            <h3>Online Language Educator &amp; Content Creator — Amharic to Nuer</h3>
+            <span class="op-date">2026 – PRESENT</span>
+          </div>
+          <div class="op-org">YouTube (@amhariconlineclass) &bull; Digital Education</div>
+          <ul>
+            <li>Produces structured Amharic-to-Nuer video instruction and builds interactive web applications covering all 34 Amharic Fidel families and bilingual quizzes.</li>
+          </ul>
+        </div>
+
+        <div class="op-card">
+          <div class="op-header">
+            <h3>Amharic Teacher (Grades 11–12)</h3>
+            <span class="op-date">2022 – 2024</span>
+          </div>
+          <div class="op-org">Community School &bull; Gambella, Ethiopia</div>
+          <ul>
+            <li>Taught upper-secondary Amharic language and literature for Grade 11 and Grade 12 students, preparing candidates for national examinations.</li>
+          </ul>
+        </div>
+
+        <div class="op-card">
+          <div class="op-header">
+            <h3>IT Instructor</h3>
+            <span class="op-date">GAMBELLA, ETHIOPIA</span>
+          </div>
+          <div class="op-org">Newland Computer Centre</div>
+          <ul>
+            <li>Delivered hands-on courses in Microsoft Office, HTML, CSS, JavaScript, Python, and computer hardware/network troubleshooting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ARSENAL & SKILLS -->
+    <section id="arsenal" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x04 // TECHNICAL_ARSENAL</span>
+        <h2 class="section-title">Skills &amp; <span>Capabilities</span></h2>
+      </div>
+
+      <div class="arsenal-grid">
+        <div class="arsenal-card">
+          <h3>[01] CYBERSECURITY &amp; NETWORKING</h3>
+          <div class="meter-item">
+            <div class="meter-label"><span>Ethical Hacking &amp; Pentesting</span><span>92%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 92%;"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>Cisco IOS, TCP/IP &amp; Subnetting</span><span>90%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="tag-list">
+            <span class="cyber-tag">Vulnerability Scanning</span>
+            <span class="cyber-tag">Network Security</span>
+            <span class="cyber-tag">IPv4/IPv6</span>
+            <span class="cyber-tag">DNS/DHCP</span>
+            <span class="cyber-tag">Penetration Testing</span>
+          </div>
+        </div>
+
+        <div class="arsenal-card">
+          <h3>[02] DATA ENGINEERING &amp; AI</h3>
+          <div class="meter-item">
+            <div class="meter-label"><span>Microsoft Fabric &amp; Data Pipelines</span><span>94%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 94%;"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>SQL, SQL Server, MySQL &amp; Python</span><span>91%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 91%;"></div></div>
+          </div>
+          <div class="tag-list">
+            <span class="cyber-tag">Python Data Wrangling</span>
+            <span class="cyber-tag">Data Mining &amp; Warehousing</span>
+            <span class="cyber-tag">Neural Networks</span>
+            <span class="cyber-tag">AI Fundamentals</span>
+            <span class="cyber-tag">Plotly Analytics</span>
+          </div>
+        </div>
+
+        <div class="arsenal-card">
+          <h3>[03] WEB &amp; APP DEVELOPMENT</h3>
+          <div class="meter-item">
+            <div class="meter-label"><span>HTML5, CSS3 &amp; JavaScript</span><span>95%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 95%;"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>PHP, Android &amp; Offline Web Apps</span><span>88%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 88%;"></div></div>
+          </div>
+          <div class="tag-list">
+            <span class="cyber-tag">Git &amp; GitHub</span>
+            <span class="cyber-tag">Linux Fundamentals</span>
+            <span class="cyber-tag">Android App Dev</span>
+            <span class="cyber-tag">Single-File Offline Apps</span>
+          </div>
+        </div>
+
+        <div class="arsenal-card">
+          <h3>[04] PROJECT MANAGEMENT &amp; LANGUAGES</h3>
+          <div class="meter-item">
+            <div class="meter-label"><span>PMP&reg; Project Management &amp; M&amp;E</span><span>93%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 93%;"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>English / Amharic / Thok Naath</span><span>100%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="tag-list">
+            <span class="cyber-tag">PMP&reg; Certified</span>
+            <span class="cyber-tag">Monitoring &amp; Evaluation</span>
+            <span class="cyber-tag">Humanitarian HRM</span>
+            <span class="cyber-tag">Peace &amp; Conflict Mgmt</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. DEPLOYMENTS / PROJECTS -->
+    <section id="deployments" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x05 // ACTIVE_DEPLOYMENTS</span>
+        <h2 class="section-title">Featured <span>Systems &amp; Projects</span></h2>
+      </div>
+
+      <div class="deployments-grid">
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_01 // FULL-STACK LMS ]</span>
+            <h3>NAATH TECH ACADEMY LMS &amp; Portfolio</h3>
+            <p>Full-stack educational portal powering automated exams, verifiable student certificates, AI tutoring, and portfolio tracking for 180+ learners.</p>
+          </div>
+          <a href="https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/" target="_blank" rel="noopener" class="deploy-link">&gt; ACCESS_LIVE_SYSTEM &rarr;</a>
+        </article>
+
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_02 // AI KNOWLEDGE HUB ]</span>
+            <h3>Nyangore Payam &amp; NSAHEE Education Hub</h3>
+            <p>Comprehensive digital archive (25,000+ words), scholar directory, development plans, and an integrated Gemini AI research assistant.</p>
+          </div>
+          <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener" class="deploy-link">&gt; INSPECT_SOURCE &rarr;</a>
+        </article>
+
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_03 // EDTECH ENGINE ]</span>
+            <h3>Amharic-to-Nuer Multi-Level Learning Platform</h3>
+            <p>Interactive web application covering all 34 Amharic Fidel families, bilingual vocabulary, multi-level quizzes, and printable certificates.</p>
+          </div>
+          <a href="https://www.youtube.com/@amhariconlineclass" target="_blank" rel="noopener" class="deploy-link">&gt; LAUNCH_CHANNEL &rarr;</a>
+        </article>
+
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_04 // DATA PIPELINE ]</span>
+            <h3>Netflix Catalog Python Data Analysis Pipeline</h3>
+            <p>6-task end-to-end data cleaning, statistical profiling, and interactive Plotly visualization pipeline analyzing global streaming catalog datasets.</p>
+          </div>
+          <a href="https://github.com/tongolbolpot/netflix-data-analysis-python" target="_blank" rel="noopener" class="deploy-link">&gt; VIEW_REPO (netflix-data-analysis-python) &rarr;</a>
+        </article>
+
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_05 // OFFLINE PWA &amp; BOOK ]</span>
+            <h3>Nuer Is One Nation — Offline Mobile Reader &amp; Book</h3>
+            <p>142-page published book on Amazon KDP paired with a zero-dependency offline HTML/JS mobile reader app for seamless low-bandwidth access.</p>
+          </div>
+          <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener" class="deploy-link">&gt; VIEW_ARCHIVE &rarr;</a>
+        </article>
+
+        <article class="deploy-card">
+          <div>
+            <span class="deploy-badge">[ DEPLOY_06 // SIMULATION &amp; GAMES ]</span>
+            <h3>Browser-Based 2D/3D Games &amp; Virtual Farm Tour</h3>
+            <p>Interactive HTML5/JS games (<em>Last Homeland</em> tactical defense, obstacle-course snake survival) and the <em>Ulang Central Farm</em> virtual tour.</p>
+          </div>
+          <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener" class="deploy-link">&gt; RUN_SIMULATION &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. EDUCATION & CREDENTIALS VAULT -->
+    <section id="credentials" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x06 // VERIFIED_CREDENTIALS_VAULT</span>
+        <h2 class="section-title">Academic Degrees &amp; <span>Global Certifications</span></h2>
+      </div>
+
+      <!-- Academic Degrees & Diplomas -->
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>B.Sc. in Information Technology</h3>
+          <div class="edu-inst">Wolaita Sodo University — School of Informatics</div>
+          <div class="edu-meta">Graduated: June 27, 2026 &bull; CGPA: 3.36 &bull; National Exit Exam: Pass (69%)</div>
+        </div>
+
+        <div class="edu-card">
+          <h3>Level IV in Web Development &amp; Database Administration</h3>
+          <div class="edu-inst">Mekdela College — Gambella Campus</div>
+          <div class="edu-meta">Technical &amp; Vocational Qualification in Web Engineering &amp; Database Systems</div>
+        </div>
+
+        <div class="edu-card">
+          <h3>Diploma in Integrated Sciences (Teaching Stream)</h3>
+          <div class="edu-inst">Gambella Teachers' Education and Health Science College</div>
+          <div class="edu-meta">Graduated: April 1, 2023 (Megabit 23, 2015 E.C.)</div>
+        </div>
+
+        <div class="edu-card">
+          <h3>Professional Diploma in Peace and Conflict Management</h3>
+          <div class="edu-inst">Institute of Global Peace and Conflict Management</div>
+          <div class="edu-meta">Issued: March 7, 2026 &bull; Accredited by ACTD &amp; Protestant Univ. of West Africa</div>
+        </div>
+
+        <div class="edu-card">
+          <h3>Professional Diploma in Peace and Sustainable Development</h3>
+          <div class="edu-inst">Institute of Global Peace and Conflict Management</div>
+          <div class="edu-meta">Issued: August 8, 2025 &bull; Accredited by ACTD &amp; Protestant Univ. of West Africa</div>
+        </div>
+
+        <div class="edu-card">
+          <h3>Diploma in Computer Application (DCA) &amp; Ongoing CS</h3>
+          <div class="edu-inst">DCA Course &amp; University of the People</div>
+          <div class="edu-meta">Certified Diploma in Computer Application + Ongoing B.Sc. Computer Science Coursework</div>
+        </div>
+      </div>
+
+      <!-- Vendor Filter Buttons -->
+      <div class="filter-bar" role="group" aria-label="Filter Certifications by Vendor">
+        <button type="button" class="filter-btn active" data-filter="all">ALL_CERTIFICATES (18)</button>
+        <button type="button" class="filter-btn" data-filter="ms-pmi">MICROSOFT &amp; PMI</button>
+        <button type="button" class="filter-btn" data-filter="cisco">CISCO_SECURITY_&_NET</button>
+        <button type="button" class="filter-btn" data-filter="udacity-ibm">UDACITY_&_IBM</button>
+        <button type="button" class="filter-btn" data-filter="google-data">GOOGLE_&_DATA</button>
+        <button type="button" class="filter-btn" data-filter="humanitarian">HUMANITARIAN_&_M&amp;E</button>
+      </div>
+
+      <!-- Filterable Certifications Grid -->
+      <div class="certs-grid" id="certsGrid">
+        <div class="cert-item" data-vendor="ms-pmi">
+          <span class="cert-verified">[VERIFIED // MICROSOFT]</span>
+          <span class="cert-name">Microsoft Certified: Fabric Data Engineer Associate</span>
+          <span class="cert-details">Credential ID: EBD22FA6D699834D | Cert #: 4CK423-70BFC6 | Earned June 28, 2026</span>
+        </div>
+
+        <div class="cert-item" data-vendor="ms-pmi">
+          <span class="cert-verified">[VERIFIED // PMI GLOBAL]</span>
+          <span class="cert-name">Project Management Professional (PMP&reg;)</span>
+          <span class="cert-details">Project Management Institute | Cert #: 4438834 | Granted June 29, 2026</span>
+        </div>
+
+        <div class="cert-item" data-vendor="udacity-ibm">
+          <span class="cert-verified">[VERIFIED // IBM &amp; COURSERA]</span>
+          <span class="cert-name">Databases and SQL for Data Science with Python</span>
+          <span class="cert-details">Coursera Verification ID: WRE65JLNXNY7 | Completed June 16, 2026</span>
+        </div>
+
+        <div class="cert-item" data-vendor="cisco">
+          <span class="cert-verified">[VERIFIED // CISCO ACADEMY]</span>
+          <span class="cert-name">Ethical Hacker</span>
+          <span class="cert-details">Cisco Networking Academy | Completed Nov 17, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="cisco">
+          <span class="cert-verified">[VERIFIED // CISCO ACADEMY]</span>
+          <span class="cert-name">Networking Devices and Initial Configuration</span>
+          <span class="cert-details">Cisco Networking Academy | Completed Dec 16, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="cisco">
+          <span class="cert-verified">[VERIFIED // CISCO ACADEMY]</span>
+          <span class="cert-name">Networking Basics</span>
+          <span class="cert-details">Cisco Networking Academy | Completed Jan 17, 2025</span>
+        </div>
+
+        <div class="cert-item" data-vendor="cisco">
+          <span class="cert-verified">[VERIFIED // CISCO ACADEMY]</span>
+          <span class="cert-name">Introduction to Cybersecurity</span>
+          <span class="cert-details">Cisco Networking Academy | Completed Oct 30, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="udacity-ibm">
+          <span class="cert-verified">[VERIFIED // UDACITY NANODEGREE]</span>
+          <span class="cert-name">Data Analysis Fundamentals</span>
+          <span class="cert-details">Udacity (Part of Accenture) | Completed April 17, 2025</span>
+        </div>
+
+        <div class="cert-item" data-vendor="udacity-ibm">
+          <span class="cert-verified">[VERIFIED // UDACITY NANODEGREE]</span>
+          <span class="cert-name">Artificial Intelligence Fundamentals</span>
+          <span class="cert-details">Udacity (Part of Accenture) | Completed Dec 1, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="udacity-ibm">
+          <span class="cert-verified">[VERIFIED // UDACITY NANODEGREE]</span>
+          <span class="cert-name">Programming Fundamentals</span>
+          <span class="cert-details">Udacity (Part of Accenture) | Completed Nov 28, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="udacity-ibm">
+          <span class="cert-verified">[VERIFIED // UDACITY NANODEGREE]</span>
+          <span class="cert-name">Android Developer Fundamentals</span>
+          <span class="cert-details">Udacity (Part of Accenture) | Completed Oct 20, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="google-data">
+          <span class="cert-verified">[VERIFIED // ANALYTICS BOOTCAMP]</span>
+          <span class="cert-name">Data Analyst Bootcamp 2026</span>
+          <span class="cert-details">Issued by Alexander Freberg | Completed 2026</span>
+        </div>
+
+        <div class="cert-item" data-vendor="google-data">
+          <span class="cert-verified">[VERIFIED // GREAT LEARNING]</span>
+          <span class="cert-name">Introduction to Neural Network</span>
+          <span class="cert-details">Great Learning Academy | Completed Nov 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="google-data">
+          <span class="cert-verified">[VERIFIED // GREAT LEARNING]</span>
+          <span class="cert-name">Basics of Python Data Wrangling</span>
+          <span class="cert-details">Great Learning Academy | Completed Nov 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="google-data">
+          <span class="cert-verified">[VERIFIED // GROW WITH GOOGLE]</span>
+          <span class="cert-name">Applied Digital Skills: Digital Art &amp; Game</span>
+          <span class="cert-details">Google | Awarded Oct 15, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="google-data">
+          <span class="cert-verified">[VERIFIED // GROW WITH GOOGLE]</span>
+          <span class="cert-name">Applied Digital Skills: Program a Progress Bar</span>
+          <span class="cert-details">Google | Awarded Oct 19, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="humanitarian">
+          <span class="cert-verified">[VERIFIED // IRC &amp; DISASTERREADY]</span>
+          <span class="cert-name">Monitoring and Evaluation (M&amp;E) Practices</span>
+          <span class="cert-details">International Rescue Committee (IRC) | Completed Nov 23, 2024</span>
+        </div>
+
+        <div class="cert-item" data-vendor="humanitarian">
+          <span class="cert-verified">[VERIFIED // SAVE THE CHILDREN &amp; DISASTERREADY]</span>
+          <span class="cert-name">Intro to HRM in Humanitarian Contexts, Invisible Disabilities &amp; Great Listener</span>
+          <span class="cert-details">Save the Children, Eleventure &amp; Skillsoft | Completed Nov 22, 2024</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. COMMS / CONTACT -->
+    <section id="comms" class="cyber-section">
+      <div class="section-header">
+        <span class="section-index">0x07 // ESTABLISH_CONNECTION</span>
+        <h2 class="section-title">Direct <span>Comms &amp; CV Download</span></h2>
+      </div>
+
+      <div class="comms-grid">
+        <div class="comms-panel">
+          <div class="comms-row">
+            <strong>LOCATION_COORDINATES</strong>
+            <span>Gambella, Ethiopia</span>
+          </div>
+          <div class="comms-row">
+            <strong>PHONE_&_WHATSAPP</strong>
+            <a href="https://wa.me/251903359976" target="_blank" rel="noopener">+251 903 359 976</a>
+          </div>
+          <div class="comms-row">
+            <strong>DIRECT_EMAIL</strong>
+            <a href="mailto:yohanisnhial@gmail.com">yohanisnhial@gmail.com</a>
+          </div>
+          <div class="comms-row">
+            <strong>GITHUB_HANDLE</strong>
+            <a href="https://github.com/tongolbolpot" target="_blank" rel="noopener">github.com/tongolbolpot</a>
+          </div>
+          <div class="comms-row">
+            <strong>ACADEMY_PORTAL</strong>
+            <a href="https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/" target="_blank" rel="noopener">NAATH TECH ACADEMY Portfolio</a>
+          </div>
+          <div class="comms-row">
+            <strong>YOUTUBE_EDUCATOR</strong>
+            <a href="https://www.youtube.com/@amhariconlineclass" target="_blank" rel="noopener">youtube.com/@amhariconlineclass</a>
+          </div>
+          <button type="button" class="btn-cyber btn-cyber-crimson" id="openCvCommsBtn" style="justify-content: center; margin-top: 6px;">
+            [ DOWNLOAD_CV.PDF ]
+          </button>
+        </div>
+
+        <form class="comms-form" id="commsForm">
+          <div class="comms-form-row">
+            <input type="text" id="msgName" placeholder="IDENTIFIER / YOUR NAME" required />
+            <input type="email" id="msgEmail" placeholder="RETURN_ADDRESS / YOUR EMAIL" required />
+          </div>
+          <input type="text" id="msgSubject" placeholder="PACKET_SUBJECT" required />
+          <textarea id="msgBody" placeholder="TRANSMIT MESSAGE TO NHIAL GACH TUT..." required></textarea>
+          <div>
+            <button type="submit" class="btn-cyber">[ TRANSMIT_PACKET ]</button>
+          </div>
+          <div id="commsStatus" style="font-size: 12px; color: var(--matrix-green);"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Built-in Recruiter-Ready CV Modal & Clean Print-to-PDF View -->
+  <div class="cv-modal-overlay" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="cv-toolbar">
+      <span class="cv-toolbar-title" id="cvModalTitle">&gt; Curriculum_Vitae.pdf — Recruiter-Ready Clean Print Layout</span>
+      <div class="cv-toolbar-actions">
+        <button type="button" class="btn-cyber" id="printCvBtn">[ PRINT / SAVE AS PDF ]</button>
+        <button type="button" class="btn-cyber btn-cyber-crimson" id="closeCvBtn">[ CLOSE_X ]</button>
+      </div>
+    </div>
+
+    <article class="cv-paper" id="cvPaper">
+      <header class="cv-paper-header">
+        <div>
+          <h1>NHIAL GACH TUT</h1>
+          <div class="cv-paper-role">IT Expert &bull; Ethical Hacker &bull; Microsoft Certified Fabric Data Engineer &bull; PMP&reg; &bull; Full-Stack Web Developer</div>
+        </div>
+        <div class="cv-paper-contact">
+          <div><strong>Location:</strong> Gambella, Ethiopia</div>
+          <div><strong>Phone / WhatsApp:</strong> +251 903 359 976</div>
+          <div><strong>Email:</strong> yohanisnhial@gmail.com</div>
+          <div><strong>GitHub:</strong> github.com/tongolbolpot</div>
+          <div><strong>Portal:</strong> tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/</div>
+          <div><strong>YouTube:</strong> youtube.com/@amhariconlineclass</div>
+        </div>
+      </header>
+
+      <h2>Executive Summary</h2>
+      <p>
+        Results-driven IT Expert, Ethical Hacker, Data Engineer, and Full-Stack Web Developer with a B.Sc. in Information Technology (CGPA: 3.36), Microsoft Certified: Fabric Data Engineer Associate, Project Management Professional (PMP&reg;), and Cisco Ethical Hacker credentials. Founder of NAATH TECH ACADEMY (training 180+ youth learners), published Amazon KDP author (<em>Nuer Is One Nation</em>, 142 pages), and multilingual communicator fluent in English, Amharic, and Thok Naath (Nuer).
+      </p>
+
+      <h2>Core Technical &amp; Leadership Skills</h2>
+      <div class="cv-two-col">
+        <ul>
+          <li><strong>Cybersecurity &amp; Networking:</strong> Ethical Hacking, Penetration Testing, Vulnerability Scanning, Cisco IOS, TCP/IP, IPv4/IPv6 Subnetting, DNS/DHCP.</li>
+          <li><strong>Data Engineering &amp; AI:</strong> Microsoft Fabric, SQL, SQL Server, MySQL, Python Data Wrangling, Data Analysis, Neural Networks, Plotly.</li>
+        </ul>
+        <ul>
+          <li><strong>Web &amp; Software Dev:</strong> HTML5, CSS3, JavaScript, PHP, Android App Development, Git &amp; GitHub, Linux, Offline Single-File Web Apps.</li>
+          <li><strong>Management &amp; Languages:</strong> PMP&reg; Project Management, M&amp;E Practices, Humanitarian HRM, Peace &amp; Conflict Management; Fluent in English, Amharic, Thok Naath.</li>
+        </ul>
+      </div>
+
+      <h2>Professional Experience</h2>
+
+      <div class="cv-entry-top">
+        <h3>Founder &amp; Lead Instructor — NAATH TECH ACADEMY</h3>
+        <span class="cv-entry-date">2026 – Present</span>
+      </div>
+      <div class="cv-entry-sub">Gambella, Ethiopia (in collaboration with IT TECH CENTRE led by Gatluak Pur Bol)</div>
+      <ul>
+        <li>Founded and lead online and in-person technical training programs empowering 180+ youth learners in cybersecurity, AI, Python, web development, and digital literacy.</li>
+        <li>Architected and deployed the academy’s custom Learning Management System (LMS), automated examination suite, verifiable certificates, and AI tutoring portal.</li>
+      </ul>
+
+      <div class="cv-entry-top">
+        <h3>Virtual Data Analysis &amp; Software Engineering Internships</h3>
+        <span class="cv-entry-date">2026</span>
+      </div>
+      <div class="cv-entry-sub">AFRIMENT &bull; Auspify Technologies (AustPy) &bull; SaiKet Systems &bull; Oasis Infobyte &bull; CodeAlpha</div>
+      <ul>
+        <li>Completed the Career Enhancement Internship Program in Data Analysis (AFRIMENT, June 2026) and Data Analysis Using Python (Auspify Technologies / AustPy).</li>
+        <li>Delivered Python data analysis pipelines, statistical profiling, and software engineering projects across SaiKet Systems, Oasis Infobyte, and CodeAlpha.</li>
+      </ul>
+
+      <div class="cv-entry-top">
+        <h3>Online Language Educator &amp; Content Creator (@amhariconlineclass)</h3>
+        <span class="cv-entry-date">2026 – Present</span>
+      </div>
+      <div class="cv-entry-sub">YouTube &amp; Digital EdTech</div>
+      <ul>
+        <li>Produce structured Amharic-to-Nuer online lessons and built an interactive web platform covering 34 Amharic Fidel families, bilingual quizzes, and automated certificates.</li>
+      </ul>
+
+      <div class="cv-entry-top">
+        <h3>Amharic Teacher (Grades 11–12) &amp; IT Instructor</h3>
+        <span class="cv-entry-date">2022 – 2024</span>
+      </div>
+      <div class="cv-entry-sub">Community School &amp; Newland Computer Centre — Gambella, Ethiopia</div>
+      <ul>
+        <li>Taught Grade 11–12 Amharic at Community School (2022–2024) and instructed Microsoft Office, HTML, CSS, JavaScript, Python, and IT troubleshooting at Newland Computer Centre.</li>
+      </ul>
+
+      <h2>Key Technical Projects &amp; Publications</h2>
+      <ul>
+        <li><strong>NAATH TECH ACADEMY LMS &amp; Portfolio:</strong> Full-stack LMS with automated exams, verifiable certificates, and AI tutoring (<em>tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/</em>).</li>
+        <li><strong>Nyangore Payam &amp; NSAHEE Education Hub:</strong> 25,000+ word digital archive, scholar directory, development plans, and integrated Gemini AI assistant.</li>
+        <li><strong>Netflix Catalog Python Data Analysis Pipeline:</strong> 6-task data cleaning, statistical profiling, and interactive Plotly visualization repository (<em>netflix-data-analysis-python</em>).</li>
+        <li><strong>Nuer Is One Nation (Book &amp; Offline Mobile App):</strong> 142-page published book on Amazon KDP paired with an offline HTML/JS mobile reader application.</li>
+        <li><strong>Interactive Web Apps &amp; Simulations:</strong> Amharic-to-Nuer Learning Platform, <em>Last Homeland</em> tactical game, and <em>Ulang Central Farm</em> virtual tour.</li>
+      </ul>
+
+      <h2>Academic Education</h2>
+      <ul>
+        <li><strong>B.Sc. in Information Technology</strong> — Wolaita Sodo University, School of Informatics (Graduated June 27, 2026 | CGPA: 3.36 | Exit Exam: Pass 69%)</li>
+        <li><strong>Level IV in Web Development &amp; Database Administration</strong> — Mekdela College, Gambella Campus</li>
+        <li><strong>Diploma in Integrated Sciences (Teaching Stream)</strong> — Gambella Teachers' Education and Health Science College (April 1, 2023)</li>
+        <li><strong>Professional Diplomas in Peace &amp; Conflict Management (Mar 7, 2026) &amp; Peace &amp; Sustainable Development (Aug 8, 2025)</strong> — Institute of Global Peace and Conflict Management</li>
+        <li><strong>Diploma in Computer Application (DCA)</strong> &amp; <strong>Ongoing B.Sc. Computer Science Coursework</strong> (University of the People)</li>
+      </ul>
+
+      <h2>Global Certifications</h2>
+      <ul>
+        <li><strong>Microsoft Certified: Fabric Data Engineer Associate</strong> (Credential ID: EBD22FA6D699834D | Cert #: 4CK423-70BFC6 | June 28, 2026)</li>
+        <li><strong>Project Management Professional (PMP&reg;)</strong> — Project Management Institute (Cert #: 4438834 | June 29, 2026)</li>
+        <li><strong>IBM:</strong> Databases and SQL for Data Science with Python (Coursera Verified: WRE65JLNXNY7 | June 16, 2026)</li>
+        <li><strong>Cisco Networking Academy:</strong> Ethical Hacker (Nov 2024), Networking Devices &amp; Initial Configuration (Dec 2024), Networking Basics (Jan 2025), Intro to Cybersecurity (Oct 2024)</li>
+        <li><strong>Udacity Nanodegrees:</strong> Data Analysis Fundamentals (Apr 2025), AI Fundamentals (Dec 2024), Programming Fundamentals (Nov 2024), Android Developer Fundamentals (Oct 2024)</li>
+        <li><strong>Additional Credentials:</strong> Data Analyst Bootcamp 2026 (Alexander Freberg), Great Learning (Neural Networks &amp; Python Data Wrangling), Grow with Google (Digital Art &amp; Game; Program a Progress Bar), DisasterReady / IRC / Save the Children (M&amp;E Practices, Humanitarian HRM, Invisible Disabilities, Great Listener).</li>
+      </ul>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Matrix & Cyber-Glyph Rain Canvas
+      const canvas = document.getElementById('matrixCanvas');
+      const ctx = canvas.getContext('2d');
+      const chars = '01ABCDEF0123456789#>$@%&*ROOT_NHIAL_ETHIOPIA';
+      const fontSize = 14;
+      let columns = 0;
+      let drops = [];
+
+      function initMatrix() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array.from({ length: columns }, () => Math.random() * -40);
+      }
+
+      window.addEventListener('resize', initMatrix);
+      initMatrix();
+
+      function renderMatrix() {
+        ctx.fillStyle = 'rgba(5, 8, 10, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars.charAt(Math.floor(Math.random() * chars.length));
+          ctx.fillStyle = i % 11 === 0 ? '#00f3ff' : '#00ff41';
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+        requestAnimationFrame(renderMatrix);
+      }
+      renderMatrix();
+
+      // 2. Mobile Navigation Drawer
+      const drawerToggle = document.getElementById('drawerToggle');
+      const sidebar = document.getElementById('sidebar');
+      drawerToggle.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+        });
+      });
+
+      // 3. Interactive Terminal Shell
+      const terminalForm = document.getElementById('terminalForm');
+      const terminalInput = document.getElementById('terminalInput');
+      const terminalOutput = document.getElementById('terminalOutput');
+
+      const commands = {
+        help: 'Available commands:\n  whoami   - Display Nhial Gach Tut identity & clearance\n  certs    - List top verified global certifications\n  projects - Show active software & data deployments\n  links    - Output all verified network URLs\n  cv       - Launch printable/downloadable PDF CV generator\n  clear    - Clear terminal buffer',
+        whoami: '[IDENTITY] Nhial Gach Tut | Location: Gambella, Ethiopia\n[CLEARANCE] B.Sc. IT (CGPA 3.36) | Microsoft Fabric Data Engineer | PMP® | Cisco Ethical Hacker\n[MISSION] Founder of NAATH TECH ACADEMY (180+ youth trained) & Author of "Nuer Is One Nation" (142p).',
+        certs: '[CREDENTIALS_SUMMARY]\n  * Microsoft Certified: Fabric Data Engineer Associate (ID: EBD22FA6D699834D)\n  * Project Management Professional (PMP®) — PMI #4438834\n  * Cisco Networking Academy: Ethical Hacker, Networking & Cybersecurity\n  * IBM: Databases & SQL for Data Science with Python (WRE65JLNXNY7)\n  * 4x Udacity Nanodegrees (Data Analysis, AI, Programming, Android)',
+        projects: '[ACTIVE_DEPLOYMENTS]\n  1. NAATH TECH ACADEMY LMS & Portfolio (tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/)\n  2. Nyangore Payam & NSAHEE Education Hub (25k+ word archive + Gemini AI)\n  3. Amharic-to-Nuer Multi-Level Learning Platform (34 Fidel families)\n  4. Netflix Catalog Python Data Analysis Pipeline (6-task Plotly analytics)\n  5. Nuer Is One Nation Offline Mobile Reader App & Amazon KDP Book',
+        links: '[ENDPOINTS]\n  * Portal:   https://tongolbolpot.github.io/NAATH-TECH-ACADEMY-PORTFOLLIO/\n  * GitHub:   https://github.com/tongolbolpot\n  * YouTube:  https://www.youtube.com/@amhariconlineclass\n  * LinkedIn: Nhial Gach Tut\n  * Email:    yohanisnhial@gmail.com\n  * WhatsApp: +251 903 359 976'
+      };
+
+      function appendTerminalLine(htmlText) {
+        const div = document.createElement('div');
+        div.className = 'terminal-output-line';
+        div.innerHTML = htmlText;
+        terminalOutput.appendChild(div);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        appendTerminalLine(`<span class="ok">nhial@gambella:~$</span> ${cmd}`);
+
+        if (cmd === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+
+        if (cmd === 'cv') {
+          appendTerminalLine('<span class="cyan">[EXEC]</span> Launching Curriculum_Vitae.pdf print-ready generator...');
+          openCvModal();
+          return;
+        }
+
+        if (commands[cmd]) {
+          appendTerminalLine(commands[cmd]);
+        } else {
+          appendTerminalLine(`<span class="crimson">[ERR]</span> Command not found: '${cmd}'. Type <span class="cyan">help</span> for valid commands.`);
+        }
+      }
+
+      terminalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
+
+      document.querySelectorAll('.cmd-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          executeCommand(btn.getAttribute('data-cmd'));
+        });
+      });
+
+      // 4. Certification Vendor Filtering
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const certItems = document.querySelectorAll('.cert-item');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const vendor = btn.getAttribute('data-filter');
+
+          certItems.forEach(function (item) {
+            if (vendor === 'all' || item.getAttribute('data-vendor') === vendor) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 5. Built-in Printable/Downloadable PDF CV Modal
+      const cvModal = document.getElementById('cvModal');
+      const openBtns = [
+        document.getElementById('openCvSideBtn'),
+        document.getElementById('openCvHeroBtn'),
+        document.getElementById('openCvCommsBtn')
+      ];
+      const closeCvBtn = document.getElementById('closeCvBtn');
+      const printCvBtn = document.getElementById('printCvBtn');
+
+      function openCvModal() {
+        cvModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCvModal() {
+        cvModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      openBtns.forEach(function (btn) {
+        if (btn) btn.addEventListener('click', openCvModal);
+      });
+
+      closeCvBtn.addEventListener('click', closeCvModal);
+      cvModal.addEventListener('click', function (e) {
+        if (e.target === cvModal) closeCvModal();
+      });
+
+      printCvBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      // 6. Direct Comms Mailto Handler
+      const commsForm = document.getElementById('commsForm');
+      const commsStatus = document.getElementById('commsStatus');
+
+      commsForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('msgName').value.trim();
+        const email = document.getElementById('msgEmail').value.trim();
+        const subject = document.getElementById('msgSubject').value.trim();
+        const body = document.getElementById('msgBody').value.trim();
+
+        const fullBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
+        commsStatus.textContent = '[OK] Routing encrypted mailto packet to yohanisnhial@gmail.com...';
+        window.location.href = `mailto:yohanisnhial@gmail.com?subject=${encodeURIComponent(subject)}&body=${fullBody}`;
+      });
+    })();
+  </script>
+</body>
+</html>
